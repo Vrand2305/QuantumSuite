@@ -1,0 +1,44 @@
+{
+  "name": "Jarvis IA",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "jarvis",
+        "responseMode": "lastNode",
+        "responseData": "={{$node[\"ChatGPT\"].json[\"choices\"][0].message.content}}"
+      },
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "model": "gpt-3.5-turbo",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Eres Jarvis, el asistente personal de Brandon. Responde con claridad y brevedad."
+          },
+          {
+            "role": "user",
+            "content": "={{ $json[\"body\"][\"text\"] }}"
+          }
+        ]
+      },
+      "name": "ChatGPT",
+      "type": "n8n-nodes-base.openai",
+      "typeVersion": 1,
+      "position": [450, 300],
+      "credentials": {
+        "openaiApi": { "name": "OpenAI API" }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [ [ { "node": "ChatGPT", "type": "main", "index": 0 } ] ]
+    }
+  }
+}

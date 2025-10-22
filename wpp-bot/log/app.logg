@@ -1,0 +1,30 @@
+{
+  message: 'Server is running on port: 8000',
+  level: 'info',
+  timestamp: '2025-06-27T23:14:36.682Z'
+}
+{
+  message: '\x1B[31m Visit http://localhost:8000/api-docs for Swagger docs',
+  level: 'info',
+  timestamp: '2025-06-27T23:14:36.686Z'
+}
+{
+  message: 'WPPConnect-Server version: 2.8.6',
+  level: 'info',
+  timestamp: '2025-06-27T23:14:36.687Z'
+}
+{
+  message: 'Server is running on port: 8000',
+  level: 'info',
+  timestamp: '2025-06-27T23:17:08.006Z'
+}
+{
+  message: '\x1B[31m Visit http://localhost:8000/api-docs for Swagger docs',
+  level: 'info',
+  timestamp: '2025-06-27T23:17:08.009Z'
+}
+{
+  message: 'WPPConnect-Server version: 2.8.6',
+  level: 'info',
+  timestamp: '2025-06-27T23:17:08.010Z'
+}

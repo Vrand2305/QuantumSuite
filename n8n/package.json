@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "n8n-nodes-cloudconvert": "^0.1.7"
+  }
+}

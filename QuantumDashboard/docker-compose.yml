@@ -1,0 +1,31 @@
+version: '3.7'
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: quantum_postgres
+    environment:
+      POSTGRES_USER: quantum
+      POSTGRES_PASSWORD: quantum123
+      POSTGRES_DB: quantumdb
+    volumes:
+      - ./postgres-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+
+  metabase:
+    image: metabase/metabase:latest
+    container_name: quantum_metabase
+    ports:
+      - "3000:3000"
+    environment:
+      - MB_DB_TYPE=postgres
+      - MB_DB_DBNAME=quantumdb
+      - MB_DB_PORT=5432
+      - MB_DB_USER=quantum
+      - MB_DB_PASS=quantum123
+      - MB_DB_HOST=postgres
+    depends_on:
+      - postgres
+    restart: unless-stopped

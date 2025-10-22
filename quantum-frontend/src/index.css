@@ -1,0 +1,156 @@
+@font-face {
+  font-family: "CodecColdNews";
+  src: url("./assets/fonts/codec/Codec-Cold-News-trial.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+
+:root {
+  --qc-surface: #025951;
+  --qc-accent: #02735e;
+  --qc-hover: #038c3e;
+  --qc-highlight: #03ff40;
+  --qc-text: #e6f4f1;
+  --qc-text-muted: #b6ccc9;
+  --qc-font: "CodecColdNews", sans-serif;
+  font-family: var(--qc-font);
+  text-transform: uppercase; /* 👈 todas las letras en mayúscula */
+  color: var(--qc-text);
+  background-color: var(--qc-bg);
+}
+
+/* Fondo general */
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--qc-text);
+  background: radial-gradient(
+      circle at center,
+      rgba(3, 255, 64, 0.12) 0%,
+      rgba(3, 140, 62, 0.08) 20%,
+      rgba(2, 89, 81, 0.04) 50%,
+      rgba(3, 65, 89, 0.02) 70%,
+      #013030 100%
+    ),
+    linear-gradient(180deg, #034159 0%, #025951 100%);
+  background-blend-mode: overlay;
+  overflow-x: hidden;
+  }
+
+body::after {
+  content: "";
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 80vmax;
+  height: 80vmax;
+  background: radial-gradient(circle, rgba(3, 255, 64, 0.08) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  filter: blur(60px);
+}
+
+
+
+/* Links */
+a {
+  color: var(--qc-highlight);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--qc-hover);
+}
+
+/* Botones */
+button,
+.btn {
+  background-color: var(--qc-accent);
+  border: none;
+  color: #fff;
+  border-radius: 6px;
+  transition: 0.2s;
+}
+button:hover,
+.btn:hover {
+  background-color: var(--qc-hover);
+  color: #fff;
+}
+
+/* Formularios */
+.form-control,
+.card,
+.alert,
+.table {
+  background-color: var(--qc-surface) !important;
+  color: var(--qc-text) !important;
+  border-color: var(--qc-accent) !important;
+}
+
+/* Títulos */
+h1, h2, h3, h4 {
+  color: var(--qc-highlight);
+}
+
+/* Navbar */
+.navbar {
+  background-color: var(--qc-accent);
+}
+
+/* Sombra sutil */
+.card, .form-control, .btn {
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.25);
+}
+.quantum-logo {
+  width: 200px;
+  opacity: 0;
+  transform: scale(0.8); /* punto de partida (más pequeño al inicio) */
+  animation: fadeZoomIn 1.6s ease-out forwards,
+  pulseGlow 5s ease-in-out infinite 2s;
+  filter: drop-shadow(0 0 25px rgba(3, 255, 64, 0.5));
+}
+
+@keyframes fadeZoomIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+    filter: drop-shadow(0 0 0 rgba(3, 255, 64, 0));
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 30px rgba(3, 255, 64, 0.7));
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: drop-shadow(0 0 15px rgba(3, 255, 64, 0.4));
+  }
+}
+
+/* animación constante del brillo (latido) */
+@keyframes pulseGlow {
+  0% {
+    filter: drop-shadow(0 0 15px rgba(3, 255, 64, 0.4));
+    transform: scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 28px rgba(3, 255, 64, 0.9));
+    transform: scale(1.03);
+  }
+  100% {
+    filter: drop-shadow(0 0 15px rgba(3, 255, 64, 0.4));
+    transform: scale(1);
+  }
+}
+
+body,
+button,
+input,
+h1, h2, h3, h4, h5, h6 {
+  font-family: "CodecColdNews", sans-serif !important;
+  text-transform: uppercase;
+}
+input[type="password"] {
+  font-family: system-ui, Arial, sans-serif !important;
+}
