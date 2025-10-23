@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "http://localhost:4000", // luego se cambia al dominio en internet
+  baseURL: "http://localhost:4000/api", // 👈 agregá /api
   timeout: 15000,
 });
 

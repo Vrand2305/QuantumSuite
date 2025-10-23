@@ -36,6 +36,8 @@ body {
     linear-gradient(180deg, #034159 0%, #025951 100%);
   background-blend-mode: overlay;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
   }
 
 body::after {
@@ -48,7 +50,7 @@ body::after {
   background: radial-gradient(circle, rgba(3, 255, 64, 0.08) 0%, transparent 70%);
   transform: translate(-50%, -50%);
   z-index: -1;
-  filter: blur(60px);
+  filter: blur(40px);
 }
 
 
@@ -153,4 +155,20 @@ h1, h2, h3, h4, h5, h6 {
 }
 input[type="password"] {
   font-family: system-ui, Arial, sans-serif !important;
+}
+
+/* === Formularios del modal de usuarios === */
+.modal-body input,
+.modal-body select,
+.modal-body textarea {
+  font-family: system-ui, Arial, sans-serif !important;
+  text-transform: none !important;
+  font-size: 0.9rem;
+  color: var(--qc-text);
+  background-color: rgba(5, 20, 20, 0.8);
+  border: 1px solid var(--qc-accent);
+}
+
+.modal-body input::placeholder {
+  color: var(--qc-text-muted);
 }

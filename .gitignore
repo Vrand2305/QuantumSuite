@@ -13,6 +13,9 @@ QuantumDashboard/postgres-data/
 n8n/mongo_data/
 n8n/.n8n/
 wpp-bot/tokens/
+quantum-sync/credentials.json
+quantum-backend/credentials.json
+
 
 # === Configuración local ===
 .vscode/

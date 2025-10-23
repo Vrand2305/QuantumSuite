@@ -1,4 +1,4 @@
-const pool = require("../db");
+const pool = require('../db/pool');
 
 exports.obtenerTransacciones = async (req, res) => {
   try {

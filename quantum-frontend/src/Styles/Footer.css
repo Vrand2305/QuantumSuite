@@ -1,0 +1,12 @@
+.qc-footer {
+  text-align: center;
+  padding: 8px 0;
+  font-size: 0.75rem;
+  color: var(--qc-text-muted);
+  font-family: "Segoe UI", sans-serif;
+  border-top: 1px solid rgba(3, 255, 64, 0.1);
+  background-color: rgba(0, 40, 35, 0.5);
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+}

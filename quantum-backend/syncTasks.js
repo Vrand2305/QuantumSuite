@@ -68,5 +68,5 @@ app.post("/api/sync/tasks", async (req, res) => {
 
 
 // Iniciar servidor
-const PORT = 4000;
-app.listen(PORT, () => console.log(`Servidor backend escuchando en puerto ${PORT}`));
+const PORT = 4100;
+app.listen(PORT, () => console.log(`🔄 Servidor de syncTasks escuchando en puerto ${PORT}`));

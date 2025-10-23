@@ -1,4 +1,4 @@
-const pool = require("../db");
+const pool = require('../db/pool');
 
 // Obtener todas las obligaciones (con filtros opcionales)
 exports.obtenerObligaciones = async (req, res) => {
