@@ -1,21 +1,32 @@
 import React, { useEffect, useState } from "react";
 import Header from "../../components/layout/Header";
 import Footer from "../../components/layout/Footer";
-import { Container, Table, Button, Modal, Alert } from "react-bootstrap";
+import { Container, Modal, Alert } from "react-bootstrap";
 import api from "../../api/api";
 import UsuarioForm from "../../components/forms/UsuarioForm";
+import UsuariosTable from "../../components/tables/UsuariosTable";
+import PopupQuantum from "../../components/common/PopupQuantum";
+import ResetPasswordForm from "../../components/forms/ResetPasswordForm"; // ✅ IMPORTANTE
 
 export default function UsuariosPage() {
   const [usuarios, setUsuarios] = useState([]);
   const [showModal, setShowModal] = useState(false);
   const [usuarioEdit, setUsuarioEdit] = useState(null);
+  const [resetUserId, setResetUserId] = useState(null);
   const [errorGlobal, setErrorGlobal] = useState("");
+  const [popup, setPopup] = useState({
+    show: false,
+    message: "",
+    id: null,
+    confirmMode: false,
+    action: null,
+  });
 
   // === Obtener usuarios desde el backend ===
   const fetchUsuarios = async () => {
     try {
       const token = localStorage.getItem("q_token");
-      const res = await api.get("/api/users", {
+      const res = await api.get("/users", {
         headers: { Authorization: `Bearer ${token}` },
       });
       setUsuarios(res.data);
@@ -30,6 +41,92 @@ export default function UsuariosPage() {
     fetchUsuarios();
   }, []);
 
+  // === Cierre de sesión por inactividad o pestaña cerrada ===
+  useEffect(() => {
+    const INACTIVITY_LIMIT = 10 * 60 * 1000; // 10 minutos
+    let timer;
+
+    const resetTimer = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        handleLogout("Tu sesión ha expirado por inactividad.");
+      }, INACTIVITY_LIMIT);
+    };
+
+    const handleLogout = (reason) => {
+      localStorage.removeItem("q_token");
+      alert(reason || "Sesión cerrada.");
+      window.location.href = "/login"; // ajustá la ruta según tu login
+    };
+
+    const handleBeforeUnload = () => {
+      localStorage.removeItem("q_token");
+    };
+
+    const events = ["mousemove", "keydown", "scroll", "click"];
+    events.forEach((event) => window.addEventListener(event, resetTimer));
+    window.addEventListener("beforeunload", handleBeforeUnload);
+
+    resetTimer();
+
+    return () => {
+      clearTimeout(timer);
+      events.forEach((event) => window.removeEventListener(event, resetTimer));
+      window.removeEventListener("beforeunload", handleBeforeUnload);
+    };
+  }, []);
+
+  // === Confirmar y eliminar usuario ===
+  const handleDelete = (id) => {
+    setPopup({
+      show: true,
+      message: "¿Deseás eliminar este usuario?",
+      id,
+      confirmMode: true,
+      action: "delete",
+    });
+  };
+
+  const confirmAction = async () => {
+    const token = localStorage.getItem("q_token");
+
+    try {
+      if (popup.action === "reset") {
+        await api.put(`/users/${popup.id}/reset-password`, {}, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        setPopup({
+          show: true,
+          message: "Contraseña restablecida correctamente",
+          id: null,
+          confirmMode: false,
+          action: null,
+        });
+      } else {
+        await api.delete(`/users/${popup.id}`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        setPopup({
+          show: true,
+          message: "Usuario eliminado correctamente",
+          id: null,
+          confirmMode: false,
+          action: null,
+        });
+        fetchUsuarios();
+      }
+    } catch (err) {
+      console.error("Error en la acción:", err);
+      setPopup({
+        show: true,
+        message: "Error al procesar la solicitud",
+        id: null,
+        confirmMode: false,
+        action: null,
+      });
+    }
+  };
+
   return (
     <div
       style={{
@@ -42,7 +139,10 @@ export default function UsuariosPage() {
       {/* ENCABEZADO */}
       <Header />
 
-      <Container className="flex-grow-1 py-5 text-center" style={{ color: "var(--qc-text)" }}>
+      <Container
+        className="flex-grow-1 py-5 text-center"
+        style={{ color: "var(--qc-text)" }}
+      >
         <h3 style={{ color: "var(--qc-highlight)" }}>Gestión de Usuarios</h3>
         <p style={{ color: "var(--qc-text-muted)" }}>
           Aquí podés crear, editar o eliminar cuentas de acceso al sistema Quantum.
@@ -55,62 +155,20 @@ export default function UsuariosPage() {
           </Alert>
         )}
 
-        {/* BOTÓN NUEVO USUARIO */}
-        <div className="d-flex justify-content-end mb-3">
-          <Button
-            style={{
-              backgroundColor: "transparent",
-              border: "1px solid var(--qc-highlight)",
-              color: "var(--qc-highlight)",
-              borderRadius: "20px",
-            }}
-            onClick={() => {
-              setUsuarioEdit(null);
-              setShowModal(true);
-            }}
-          >
-            + Nuevo Usuario
-          </Button>
-        </div>
-
-        {/* TABLA DE USUARIOS */}
-        <Table
-          bordered
-          hover
-          responsive
-          variant="dark"
-          style={{
-            backgroundColor: "rgba(5, 20, 20, 0.85)",
-            borderColor: "var(--qc-accent)",
+        {/* TABLA */}
+        <UsuariosTable
+          usuarios={usuarios}
+          onEdit={(u) => {
+            setUsuarioEdit(u);
+            setShowModal(true);
           }}
-        >
-          <thead>
-            <tr style={{ color: "var(--qc-highlight)" }}>
-              <th>ID</th>
-              <th>Usuario</th>
-              <th>Email</th>
-              <th>Rol</th>
-            </tr>
-          </thead>
-          <tbody>
-            {usuarios.length > 0 ? (
-              usuarios.map((u) => (
-                <tr key={u.id}>
-                  <td>{u.id}</td>
-                  <td>{u.username}</td>
-                  <td>{u.email}</td>
-                  <td>{u.role_name || "—"}</td>
-                </tr>
-              ))
-            ) : (
-              <tr>
-                <td colSpan="4" style={{ color: "var(--qc-text-muted)" }}>
-                  No hay usuarios registrados.
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </Table>
+          onDelete={handleDelete}
+          onResetPassword={(id) => setResetUserId(id)} // ✅ abre el modal
+          onAdd={() => {
+            setUsuarioEdit(null);
+            setShowModal(true);
+          }}
+        />
       </Container>
 
       {/* MODAL DE FORMULARIO */}
@@ -150,6 +208,48 @@ export default function UsuariosPage() {
           />
         </Modal.Body>
       </Modal>
+
+      {/* MODAL RESTABLECER CONTRASEÑA */}
+      <Modal
+        show={!!resetUserId}
+        onHide={() => setResetUserId(null)}
+        backdrop="static"
+        keyboard={false}
+        centered
+      >
+        <Modal.Body
+          style={{
+            background: "rgba(5,10,10,0.9)",
+            fontFamily: "system-ui, Arial, sans-serif",
+          }}
+        >
+          <ResetPasswordForm
+            userId={resetUserId}
+            onClose={() => setResetUserId(null)}
+            onSuccess={(msg) => {
+              setResetUserId(null);
+              setPopup({ show: true, message: msg });
+            }}
+          />
+        </Modal.Body>
+      </Modal>
+
+      {/* POPUP QUANTUM */}
+      <PopupQuantum
+        show={popup.show}
+        message={popup.message}
+        confirmMode={popup.confirmMode}
+        onClose={() =>
+          setPopup({
+            show: false,
+            message: "",
+            id: null,
+            confirmMode: false,
+            action: null,
+          })
+        }
+        onConfirm={confirmAction}
+      />
 
       {/* FOOTER */}
       <Footer />
